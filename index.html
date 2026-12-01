@@ -89,19 +89,51 @@ body.fdi-dim-bg #vn-bg-scrim{background:linear-gradient(180deg,rgba(0,0,0,.78) 0
 .toast.in{transform:none;opacity:1}
 #preloader{transition:opacity .7s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-#hdr.sc{background:rgba(14,13,18,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
 section[id]{scroll-margin-top:90px}
 
-/* ===== APPLE STYLE ===== */
+/* ===== APPLE STYLE + LIQUID GLASS MENU BAR ===== */
 body{background:#000;color:#f5f5f7}
-#hdr .max-w-6xl{padding-top:0;padding-bottom:0;height:48px}
-#hdr.sc{background:rgba(22,22,23,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.1)}
-#hdr nav a{font-size:12px;opacity:.82;color:#f5f5f7!important}
-#hdr nav a:hover{opacity:1}
-#logo3,#snd,#lang{background:transparent!important;border:none!important;border-radius:980px;color:#e8e8ed}
+#hdr{padding:10px 12px 0;background:transparent!important;border:none!important}
+#hdr .max-w-6xl{
+  padding-top:0;padding-bottom:0;height:50px;
+  border-radius:999px;
+  background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(15,23,42,.52));
+  backdrop-filter:blur(22px) saturate(185%);
+  -webkit-backdrop-filter:blur(22px) saturate(185%);
+  border-top:1.5px solid rgba(255,255,255,.52);
+  border-left:1.5px solid rgba(255,255,255,.32);
+  border-right:1px solid rgba(255,255,255,.12);
+  border-bottom:1px solid rgba(255,255,255,.12);
+  box-shadow:
+    0 14px 34px rgba(0,0,0,.42),
+    inset 0 1.5px 2px rgba(255,255,255,.34),
+    inset 0 -3px 10px rgba(0,0,0,.26);
+  transition:background .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+#hdr.sc .max-w-6xl{
+  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(10,15,28,.74));
+  backdrop-filter:blur(26px) saturate(195%);
+  -webkit-backdrop-filter:blur(26px) saturate(195%);
+  box-shadow:
+    0 18px 42px rgba(0,0,0,.55),
+    inset 0 1.5px 2px rgba(255,255,255,.38),
+    inset 0 -3px 12px rgba(0,0,0,.32);
+}
+#hdr nav a{
+  font-size:12px;opacity:.84;color:#f5f5f7!important;
+  padding:6px 13px;border-radius:999px;
+  transition:background .25s ease,opacity .25s ease;
+}
+#hdr nav a:hover{opacity:1;background:rgba(255,255,255,.14)}
+#logo3,#snd,#lang{
+  background:rgba(255,255,255,.09)!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  border-radius:980px;color:#e8e8ed;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.24);
+}
 #logo3{width:30px;height:30px;font-size:15px}
 #snd,#lang{height:30px;font-size:12px}
-#snd:hover,#lang:hover,#logo3:hover{background:rgba(255,255,255,.1)!important}
+#snd:hover,#lang:hover,#logo3:hover{background:rgba(255,255,255,.18)!important}
 #home span:first-child{letter-spacing:.12em}
 .glass{background:#1d1d1f;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;box-shadow:none;border-radius:28px}
 #mcard.glass{background:rgba(10,12,16,.95);backdrop-filter:blur(24px)}
@@ -198,7 +230,8 @@ body{background:#000;color:#f5f5f7}
   #wrap { gap: 4.5rem !important; }
   .space-y-28 > :not([hidden]) ~ :not([hidden]) { margin-top: 4.5rem !important; }
 
-  #hdr .max-w-6xl { height: 52px; padding-left: 12px; padding-right: 12px; gap: 6px; }
+  #hdr { padding: 8px 10px 0; }
+  #hdr .max-w-6xl { height: 50px; padding-left: 12px; padding-right: 12px; gap: 6px; }
   #home span:first-child { font-size: 10px !important; letter-spacing: .06em !important; max-width: 126px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #home span:last-child { font-size: 9px !important; }
   #logo3 { width: 28px !important; height: 28px !important; font-size: 13px !important; }
@@ -252,22 +285,104 @@ body{background:#000;color:#f5f5f7}
   #top { width: 38px !important; height: 38px !important; bottom: 14px !important; left: 12px !important; font-size: 12px !important; }
 }
 
+
+/* ===== NETFLIX-INSPIRED ANIMATED "C" INTRO (3-BAR GEOMETRIC ARCHITECTURE) ===== */
+#preloader{
+  background-color:#000000!important;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  transition:opacity .65s ease-out;
+}
+.netflix-intro{
+  position:relative;
+  width:300px;
+  height:300px;
+  animation:zoom-in 3.5s ease-in forwards;
+}
+/* 3 nét cấu thành chữ C: Nét ngang trên - Nét dọc trái - Nét ngang dưới */
+.bar{
+  position:absolute;
+  background-color:#e50914;
+  box-shadow:0 0 24px rgba(0,0,0,0.85);
+}
+/* 1. Nét ngang trên (vẽ từ phải sang trái) */
+.bar-top{
+  height:60px;
+  width:0;
+  top:0;
+  right:45px;
+  z-index:2;
+  box-shadow:0 0 28px rgba(0,0,0,0.9);
+  animation:draw-horizontal 0.55s ease-out 0.2s forwards;
+}
+/* 2. Nét dọc bên trái (vẽ từ trên xuống dưới) */
+.bar-left{
+  width:60px;
+  height:0;
+  top:0;
+  left:45px;
+  z-index:1;
+  animation:draw-vertical 0.6s ease-out 0.7s forwards;
+}
+/* 3. Nét ngang dưới (vẽ từ trái sang phải) */
+.bar-bottom{
+  height:60px;
+  width:0;
+  bottom:0;
+  left:45px;
+  z-index:2;
+  box-shadow:0 0 28px rgba(0,0,0,0.9);
+  animation:draw-horizontal 0.55s ease-out 1.25s forwards;
+}
+.nf-caption{
+  margin-top:26px;
+  text-align:center;
+  animation:nf-cap-fade 3.2s ease forwards;
+}
+@keyframes draw-vertical{
+  0%{height:0}
+  100%{height:300px}
+}
+@keyframes draw-horizontal{
+  0%{width:0}
+  100%{width:210px}
+}
+@keyframes zoom-in{
+  0%,45%{
+    transform:scale(1);
+  }
+  100%{
+    transform:scale(18);
+  }
+}
+@keyframes nf-cap-fade{
+  0%{opacity:0;transform:translateY(6px)}
+  18%{opacity:1;transform:none}
+  65%{opacity:1}
+  100%{opacity:0}
+}
 </style>
 </head>
 <body class="flex flex-col overflow-x-hidden relative">
 <div id="progress"></div>
 <div id="vn-bg" aria-hidden="true">
-  <img id="vn-bg-img" src="https://phuongtanphuoc.com/wp/2025/TPHCM/anh-dep-tp-HCM%20%283%29.jpg" alt="">
+  <img id="vn-bg-img" src="https://images.trvl-media.com/place/3000664699/986c3074-81d1-4c48-afa2-a63968aabbb6.jpg" alt="">
   <div id="vn-bg-scrim"></div>
 </div>
 
-<div id="preloader" class="fixed inset-0 z-[200] bg-[#030712] flex flex-col items-center justify-center cursor-pointer" role="status">
-  <div class="relative flex items-center justify-center mb-6">
-    <div class="absolute w-32 h-32 rounded-full border-2 border-sky-400/30 animate-ping"></div>
-    <div class="sb" style="--r:24px;--d:2.5s;--g:.85"><div class="sbi w-24 h-24 flex items-center justify-center text-white text-4xl font-black">3</div></div>
+<div id="preloader" class="fixed inset-0 z-[200] cursor-pointer select-none" role="status">
+  <div class="netflix-intro" aria-label="Tổ 3 - C Intro">
+    <div class="bar bar-top"></div>
+    <div class="bar bar-left"></div>
+    <div class="bar bar-bottom"></div>
   </div>
-  <h2 class="text-xs font-bold tracking-[.3em] text-sky-400 uppercase mono" data-i="org"></h2>
-  <p class="text-[11px] text-slate-400 mono animate-pulse mt-2" data-i="load"></p>
+  <div class="nf-caption">
+    <h2 class="text-xs font-bold tracking-[.32em] text-rose-500 uppercase mono" data-i="org"></h2>
+    <p class="text-[11px] text-slate-400 tracking-[.18em] uppercase mt-1.5">C • Chất • Champion • Tổ 3</p>
+  </div>
 </div>
 
 <div id="toasts" class="fixed bottom-6 right-4 sm:right-6 z-[150] space-y-3 pointer-events-none" aria-live="polite"></div>
@@ -323,7 +438,7 @@ body{background:#000;color:#f5f5f7}
       <div class="se-stage" id="se-stage">
         <div class="se-frame" id="se-frame">
           <img id="se-media" class="se-media" alt="TP.HCM" draggable="false"
-            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80">
+            src="https://images.trvl-media.com/place/3000664699/986c3074-81d1-4c48-afa2-a63968aabbb6.jpg">
           <div class="se-scrim" id="se-scrim"></div>
           <div class="se-overlay" id="se-overlay">
             <h3 data-i="seH"></h3>
@@ -356,12 +471,6 @@ body{background:#000;color:#f5f5f7}
     <h3 class="text-xl font-bold silver mb-1"><i class="fa-solid fa-circle-notch mr-2"></i><span data-i="carT"></span></h3>
     <p class="text-xs text-slate-300 mb-2 mono" data-i="carS"></p>
     <div id="orbit"><div class="o-ring"></div><div class="o-core">FDI</div></div>
-  </section>
-
-  <section class="glass p-4 sm:p-6 rounded-3xl space-y-3" data-aos="fade-up">
-    <h2 class="text-lg font-bold text-sky-400 tracking-wide"><i class="fa-solid fa-braille mr-2"></i><span data-i="htT"></span></h2>
-    <p class="text-xs text-slate-300 mono" data-i="htS"></p>
-    <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#030712]"><canvas id="halftone" class="block w-full" style="height:min(480px,70vw);min-height:280px;cursor:crosshair;touch-action:pan-y"></canvas></div>
   </section>
 
   <section id="figures" class="space-y-5">
@@ -430,19 +539,19 @@ kb:"Lead Developer • 11A12",kl:"Cu Chi, HCMC • Phu Hoa High School",kbio:"Th
 pv:n=>`Profile of <b>${n}</b>: private or not made public.`,pt:"PROFILE RESTRICTED",merr:"Could not load the 3D model. Check your connection.",close:"Close"}
 };
 const ITEMS=[
-{k:'du-an',ic:'fa-chart-line',col:'#38BDF8',img:U('photo-1486406146926-c627a92ad1ab'),
+{k:'du-an',ic:'fa-chart-line',col:'#38BDF8',img:'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
  num:{to:11455,dec:0,suf:'+'},vi:{bh:"Dự án FDI còn hiệu lực",h:"11.455+ Dự Án FDI Còn Hiệu Lực",d:"TP.HCM dẫn đầu cả nước về số lượng dự án đầu tư nước ngoài, tập trung vào công nghệ cao và dịch vụ thương mại.",t:"Dự Án FDI",s:"11.455+ dự án",x:"Liên tục giữ vị trí số 1 cả nước về số lượng dự án đầu tư trực tiếp nước ngoài còn hiệu lực, khẳng định môi trường kinh doanh hấp dẫn bậc nhất Việt Nam."},
  en:{bh:"Active FDI projects",h:"11,455+ Active FDI Projects",d:"HCMC leads the country in foreign investment projects, focusing on high-tech and commercial services.",t:"FDI Projects",s:"11,455+ projects",x:"Consistently ranked #1 nationwide in active foreign direct investment projects, confirming one of Vietnam's most attractive business environments."}},
-{k:'tong-von',ic:'fa-vault',col:'#818cf8',img:U('photo-1559526324-4b87b5e36e44'),
+{k:'tong-von',ic:'fa-vault',col:'#818cf8',img:'https://images.trvl-media.com/place/3000664699/986c3074-81d1-4c48-afa2-a63968aabbb6.jpg',
  num:{to:56.34,dec:2},vi:{bh:"Vốn đầu tư tích lũy",ns:" tỷ USD",h:"56,34 Tỷ USD Vốn Tích Lũy",d:"Dòng vốn lớn đóng góp trực tiếp vào tăng trưởng GRDP và chuyển dịch cơ cấu kinh tế thành phố.",t:"Vốn Tích Lũy",s:"56,34 tỷ USD",x:"Dòng vốn FDI chảy mạnh vào bất động sản, công nghiệp chế tạo và dịch vụ tài chính, tạo động lực nâng tầm quy mô GRDP của thành phố."},
  en:{bh:"Accumulated investment capital",np:"$",ns:"B",h:"$56.34B Accumulated Capital",d:"Large capital inflows contribute directly to GRDP growth and the city's economic restructuring.",t:"Capital",s:"$56.34B",x:"FDI capital flows strongly into real estate, manufacturing and financial services, driving the growth of the city's GRDP."}},
-{k:'cong-nghe',ic:'fa-microchip',col:'#34d399',img:U('photo-1518770660439-4636190af475'),
+{k:'cong-nghe',ic:'fa-microchip',col:'#34d399',img:'https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/technology/images/ey-how-ai-and-automation-make-data-centers-greener-and-more-sustainable.jpg',
  vi:{h:"Bán Dẫn & AI 2026",d:"Định hướng thu hút FDI công nghệ cao thế hệ mới, phát triển Trung tâm Tài chính Quốc tế.",t:"Khu Công Nghệ Cao",s:"Bán Dẫn & AI",x:"Chiến lược thu hút FDI thế hệ mới: đẩy mạnh vi mạch bán dẫn, trí tuệ nhân tạo, công nghệ sinh học và hình thành Trung tâm Tài chính Quốc tế tại Thủ Thiêm."},
  en:{h:"Semiconductor & AI 2026",d:"Attracting next-generation high-tech FDI and developing the International Financial Center.",t:"High-Tech Park",s:"Semiconductor & AI",x:"A next-generation FDI strategy: promoting microchips, AI and biotechnology, and building the International Financial Center in Thu Thiem."}},
-{k:'vi-tri',ic:'fa-anchor',col:'#fbbf24',img:U('photo-1586528116311-ad8dd3c8310d'),
+{k:'vi-tri',ic:'fa-anchor',col:'#fbbf24',img:'https://cdn.saigonnewport.com.vn/uploads/images/2021/11/08/cang-tan-cang-cat-lai-618951c98518c.jpg',
  vi:{h:"Cụm Cảng & Logistics",d:"Cảng Cát Lái và Hiệp Phước giúp tối ưu chi phí xuất nhập khẩu cho cả vùng kinh tế trọng điểm.",t:"Cảng Cát Lái",s:"Logistics",x:"TP.HCM là cửa ngõ logistics hàng hải lớn nhất phía Nam. Cụm cảng Cát Lái và Hiệp Phước đảm nhận phần lớn lượng hàng container xuất nhập khẩu cả nước, giúp giảm chi phí vận tải cho các tập đoàn FDI."},
  en:{h:"Port Clusters & Logistics",d:"Cat Lai and Hiep Phuoc ports optimize import-export costs across the key economic region.",t:"Cat Lai Port",s:"Logistics",x:"HCMC is the largest maritime logistics gateway in the South. The Cat Lai and Hiep Phuoc port clusters handle most of the country's container cargo, lowering transport costs for FDI corporations."}},
-{k:'nhan-luc',ic:'fa-user-graduate',col:'#fb7185',img:U('photo-1522071820081-009f0129c71c'),
+{k:'nhan-luc',ic:'fa-user-graduate',col:'#fb7185',img:'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
  vi:{h:"Nguồn Nhân Lực Chất Lượng Cao",d:"Nguồn cung kỹ sư và chuyên gia trẻ, năng động cho các doanh nghiệp FDI.",t:"Nhân Lực Trẻ",s:"Chuyên gia",x:"Nơi tập trung nhiều trường đại học hàng đầu, mỗi năm đào tạo hàng chục nghìn kỹ sư công nghệ và chuyên gia tài chính - kinh tế chất lượng cao."},
  en:{h:"High-Quality Human Resources",d:"A dynamic pool of young engineers and experts for FDI enterprises.",t:"Young Talents",s:"Experts",x:"Home to many leading universities that train tens of thousands of tech engineers and finance-economics experts every year."}}
 ];
@@ -1363,50 +1472,6 @@ function pxUpdate(){
 pxEl.addEventListener('click',e=>{const c=e.target.closest('.pxc');if(c)openDetail(c.dataset.k)});
 addEventListener('resize',pxUpdate);
 
-/* ---------- KHỐI HÌNH ẢNH TƯƠNG TÁC ---------- */
-function initHalftone(){
- const cv=$('#halftone'),ctx=cv.getContext('2d'),img=new Image();
- img.crossOrigin='anonymous'; img.src=ITEMS[3].img;
- let W=0,H=0,dpr=1,cell=10,cols=0,rows=0,lum=null,px=0,py=0,rad=0,tr=0,intro=0,vis=false,last=performance.now();
- const cover=(c,w,h)=>{const s=Math.max(w/img.width,h/img.height),iw=img.width*s,ih=img.height*s;c.drawImage(img,(w-iw)/2,(h-ih)/2,iw,ih)};
- function setup(){
-  const r=cv.getBoundingClientRect();if(!r.width)return;
-  dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;
-  cell=W<500?7:10;cols=Math.ceil(W/cell);rows=Math.ceil(H/cell);lum=null;
-  if(!img.complete||!img.naturalWidth)return;
-  try{const o=document.createElement('canvas');o.width=cols;o.height=rows;const oc=o.getContext('2d');cover(oc,cols,rows);
-   const d=oc.getImageData(0,0,cols,rows).data;lum=new Float32Array(cols*rows);
-   for(let i=0;i<lum.length;i++)lum[i]=(.2126*d[i*4]+.7152*d[i*4+1]+.0722*d[i*4+2])/255;
-  }catch(e){lum=null}
- }
- function draw(dt){
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-  if(intro<1){intro=Math.min(1,intro+dt/3000);px=W*(.12+.76*intro);py=H/2+Math.sin(intro*7)*H*.22;tr=140}
-  rad+=(tr-rad)*.14;
-  ctx.fillStyle='#38BDF8';
-  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-   const l=lum?lum[y*cols+x]:.55+.35*Math.sin(x*.3)*Math.cos(y*.3),r=cell*.52*Math.sqrt(l);
-   if(r<.5)continue;
-   const cx=x*cell+cell/2,cy=y*cell+cell/2,dist=Math.hypot(cx-px,cy-py),fade=dist<rad?Math.max(0,(dist-rad*.6)/(rad*.4)):1;
-   ctx.globalAlpha=(.3+.7*l)*fade;ctx.beginPath();ctx.arc(cx,cy,r,0,6.2832);ctx.fill();
-  }
-  ctx.globalAlpha=1;
-  if(rad>2&&img.naturalWidth){
-   ctx.save();ctx.beginPath();ctx.arc(px,py,rad,0,6.2832);ctx.clip();cover(ctx,W,H);ctx.restore();
-   ctx.strokeStyle='rgba(125,211,252,.7)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(px,py,rad,0,6.2832);ctx.stroke();
-  }
- }
- function loop(now){const dt=Math.min(now-last,50);last=now;if(vis&&!document.hidden)draw(dt);requestAnimationFrame(loop)}
- const move=e=>{const r=cv.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;intro=1;tr=150};
- cv.addEventListener('pointerenter',move);cv.addEventListener('pointermove',move);
- cv.addEventListener('pointerleave',()=>{tr=0});
- cv.addEventListener('pointerdown',move);
- img.addEventListener('load',setup);img.addEventListener('error',()=>{img.removeAttribute('src');lum=null},{once:true});
- new ResizeObserver(setup).observe(cv);
- new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&intro>=1&&reduce)intro=.5}).observe(cv);
- setup();requestAnimationFrame(loop);
-}
-
 /* ---------- NỀN ẢNH VIỆT NAM ---------- */
 function initVnBg(){
  const targets=document.querySelectorAll('#topic, #bento, #figures, #model, #parallax');
@@ -1585,23 +1650,48 @@ addEventListener('scroll',()=>{
 },{passive:true});
 
 /* ---------- KHỞI TẠO ---------- */
-renderAll(); syncSnd(); initVnBg(); initHalftone(); initFDI3D(); initScrollExpand(); initHero(); requestAnimationFrame(orbitLoop);
+renderAll(); syncSnd(); initVnBg(); initFDI3D(); initScrollExpand(); initHero(); requestAnimationFrame(orbitLoop);
+function playTudumIntro(){
+ if(muted||reduce)return;
+ const c=ensureAudio(); if(!c||c.state!=='running')return;
+ const now=c.currentTime;
+ const o1=c.createOscillator(), g1=c.createGain();
+ o1.type='sine'; o1.frequency.setValueAtTime(92,now); o1.frequency.exponentialRampToValueAtTime(42,now+.28);
+ g1.gain.setValueAtTime(.001,now); g1.gain.linearRampToValueAtTime(.42,now+.02); g1.gain.exponentialRampToValueAtTime(.001,now+.34);
+ o1.connect(g1).connect(masterGain); o1.start(now); o1.stop(now+.36);
+
+ const o2=c.createOscillator(), g2=c.createGain();
+ o2.type='triangle'; o2.frequency.setValueAtTime(78,now+.25); o2.frequency.exponentialRampToValueAtTime(36,now+1.35);
+ g2.gain.setValueAtTime(.001,now+.25); g2.gain.linearRampToValueAtTime(.48,now+.28); g2.gain.exponentialRampToValueAtTime(.0008,now+1.5);
+ o2.connect(g2).connect(masterGain); o2.start(now+.25); o2.stop(now+1.55);
+
+ [146.83,220.0,293.66].forEach(fr=>{
+  const co=c.createOscillator(), cg=c.createGain(), lp=c.createBiquadFilter();
+  co.type='sawtooth'; co.frequency.setValueAtTime(fr,now+.26);
+  lp.type='lowpass'; lp.frequency.setValueAtTime(900,now+.26); lp.frequency.exponentialRampToValueAtTime(220,now+1.9);
+  cg.gain.setValueAtTime(.001,now+.26); cg.gain.linearRampToValueAtTime(.08,now+.33); cg.gain.exponentialRampToValueAtTime(.0005,now+1.95);
+  co.connect(lp).connect(cg).connect(masterGain); co.start(now+.26); co.stop(now+2.0);
+ });
+}
 addEventListener('load',()=>{
  AOS.init({duration:800,once:true,disable:()=>reduce});
- const pre=$('#preloader'); let done=false;
+ const pre=$('#preloader'); let done=false, tudumPlayed=false;
+ const triggerTudum=()=>{
+  if(tudumPlayed)return;
+  const c=ensureAudio();
+  if(c&&c.state==='running'){tudumPlayed=true;playTudumIntro()}
+ };
  const hide=()=>{
   if(done)return; done=true;
-  if(actx&&actx.state==='running')play('intro'); else play('tine');
+  triggerTudum();
   pre.style.opacity=0; pre.style.pointerEvents='none';
-  setTimeout(()=>pre.remove(),700);
+  setTimeout(()=>pre.remove(),750);
  };
  ['pointerdown','keydown'].forEach(evt=>{
-  window.addEventListener(evt,()=>{
-   const c=ensureAudio();
-   if(c&&c.state==='running')play('intro');
-  },{once:true,passive:true});
+  window.addEventListener(evt,triggerTudum,{once:true,passive:true});
  });
- pre.addEventListener('click',hide); setTimeout(hide,1200);
+ pre.addEventListener('click',hide);
+ setTimeout(hide,reduce?600:3350);
 });
 </script>
 </body>
